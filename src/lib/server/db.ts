@@ -8,12 +8,11 @@ const g = globalThis as unknown as { __rbPool?: Pool };
 export function getPool(): Pool | null {
   if (!dbConfigured) return null;
   if (!g.__rbPool) {
+    const conn = env.DATABASE_URL
+      ? { uri: env.DATABASE_URL }
+      : { host: env.DB_HOST, port: env.DB_PORT, user: env.DB_USER, password: env.DB_PASSWORD, database: env.DB_NAME };
     g.__rbPool = mysql.createPool({
-      host: env.DB_HOST,
-      port: env.DB_PORT,
-      user: env.DB_USER,
-      password: env.DB_PASSWORD,
-      database: env.DB_NAME,
+      ...conn,
       connectionLimit: 5,
       connectTimeout: 10_000,
       charset: 'utf8mb4',

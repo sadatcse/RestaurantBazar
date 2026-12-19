@@ -35,7 +35,22 @@ npm run dev                  # http://localhost:3000
 
 3. Restart the app. `GET /api/health` returns `{"database":"connected"}` when it works.
 
-On your host (Vercel / Hostinger Node.js) add the same `DB_*` variables and `NEXT_PUBLIC_SITE_URL` in the dashboard.
+## Production (Hostinger, database on the same server)
+
+In production the app and MySQL run on the same server, so the database host is `localhost`.
+
+1. On the server, copy `.env.production.example` to `.env.production` and fill it in:
+
+   ```env
+   NEXT_PUBLIC_SITE_URL=https://restaurantbazar.com
+   DATABASE_URL=mysql://u523421670_bazar:YOUR_PASSWORD@localhost:3306/u523421670_bazar
+   ```
+
+   URL-encode special characters in the password (`;` → `%3B`, `@` → `%40`, `#` → `%23`). `.env.production` is gitignored, so it never goes to GitHub — upload it to the server or set the same variables in the hosting panel.
+
+2. `npm run db:setup:prod` (first time only), then `npm run build` and `npm start`.
+
+`DATABASE_URL` wins over the separate `DB_*` values. Note: Next.js loads `.env.production` for `next build` / `next start`, so a local production build will also try `localhost`.
 
 ## Scripts
 
@@ -44,7 +59,8 @@ On your host (Vercel / Hostinger Node.js) add the same `DB_*` variables and `NEX
 | `npm run dev` | Development server |
 | `npm run build` / `npm start` | Production build / server |
 | `npm run lint` · `npm run typecheck` | ESLint · TypeScript |
-| `npm run db:setup` | Create MySQL tables + load catalog |
+| `npm run db:setup` | Create MySQL tables + load catalog (uses `.env.local`) |
+| `npm run db:setup:prod` | Same, using `.env.production` (run on the server) |
 | `npm run images:demo` | Regenerate the SVG images for demo products |
 
 ## Project structure

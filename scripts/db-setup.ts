@@ -1,6 +1,7 @@
 /**
  * Creates the MySQL tables and loads the catalog from src/lib/catalog/seed.ts.
- * Run:  npm run db:setup      (reads DB_* from .env.local)
+ * Run:  npm run db:setup        (reads .env.local)
+ *       npm run db:setup:prod   (reads .env.production, run on the server)
  * Safe to run again: categories/products/variants are upserted, orders are never touched.
  */
 import { readFileSync } from 'node:fs';
@@ -8,17 +9,21 @@ import mysql from 'mysql2/promise';
 import { categories, products } from '../src/lib/catalog/seed';
 
 const need = ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'] as const;
-const missing = need.filter((k) => !process.env[k]);
+const missing = process.env.DATABASE_URL ? [] : need.filter((k) => !process.env[k]);
 if (missing.length) {
-  console.error(`Missing in .env.local: ${missing.join(', ')}`);
+  console.error(`Set DATABASE_URL, or these variables: ${missing.join(', ')}`);
   process.exit(1);
 }
 
 async function main() {
-  const conn = await mysql.createConnection({
-    host: process.env.DB_HOST, port: Number(process.env.DB_PORT || 3306), user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD, database: process.env.DB_NAME, multipleStatements: true, charset: 'utf8mb4',
-  });
+  const conn = await mysql.createConnection(
+    process.env.DATABASE_URL
+      ? { uri: process.env.DATABASE_URL, multipleStatements: true, charset: 'utf8mb4' }
+      : {
+          host: process.env.DB_HOST, port: Number(process.env.DB_PORT || 3306), user: process.env.DB_USER,
+          password: process.env.DB_PASSWORD, database: process.env.DB_NAME, multipleStatements: true, charset: 'utf8mb4',
+        },
+  );
   console.log('Connected. Creating tables…');
   await conn.query(readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
 
