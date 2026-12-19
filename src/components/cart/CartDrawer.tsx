@@ -1,20 +1,19 @@
 'use client';
 import { cartSubtotal, useCart, useHydrated } from '@/features/cart/store';
-import { deliveryFeeFor, FREE_DELIVERY_FROM } from '@/features/checkout/schema';
 import { formatTk } from '@/lib/money';
 import { ButtonLink } from '@/components/ui/Button';
 import { CartIcon } from '@/components/ui/icons';
 import { Drawer } from '@/components/modals/Drawer';
 import { CartLines } from './CartLines';
 
-export function CartDrawer() {
+export function CartDrawer({ freeFrom }: { freeFrom: number }) {
   const open = useCart((s) => s.drawerOpen);
   const setOpen = useCart((s) => s.openDrawer);
   const lines = useCart((s) => s.lines);
   const hydrated = useHydrated();
   if (!hydrated) return null;
   const subtotal = cartSubtotal(lines);
-  const toFree = FREE_DELIVERY_FROM - subtotal;
+  const toFree = freeFrom - subtotal;
   const close = () => setOpen(false);
 
   return (
@@ -28,9 +27,9 @@ export function CartDrawer() {
             {toFree > 0 ? `Add ${formatTk(toFree)} more for free delivery` : 'You get free delivery on this order'}
           </p>
           <div className="flex justify-between text-sm"><span>Subtotal</span><span className="font-semibold text-ink">{formatTk(subtotal)}</span></div>
-          <div className="flex justify-between text-sm"><span>Delivery</span><span className="font-semibold text-ink">{deliveryFeeFor(subtotal) ? formatTk(deliveryFeeFor(subtotal)) : 'Free'}</span></div>
+          <p className="text-xs text-muted">Delivery fee depends on your area and is shown at checkout.</p>
           <ButtonLink href="/checkout" onClick={close} variant="brand" size="lg" className="w-full">
-            Checkout · {formatTk(subtotal + deliveryFeeFor(subtotal))}
+            Checkout · {formatTk(subtotal)}
           </ButtonLink>
           <ButtonLink href="/cart" onClick={close} variant="ghost" size="sm" className="w-full">View full cart</ButtonLink>
         </div>

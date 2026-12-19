@@ -8,6 +8,11 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ['@node-rs/argon2', 'mysql2'],
+  experimental: {
+    // Hostinger's build sandbox blocks the loopback TCP that Turbopack's PostCSS child processes use.
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     dangerouslyAllowSVG: true,

@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://restaurantbazar.com';
-  return { rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/checkout', '/cart', '/search'] }], sitemap: `${base}/sitemap.xml` };
+  return {
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/admin', '/account', '/delivery', '/checkout', '/cart', '/search', '/invoice', '/payment', '/login', '/register', '/media/'] }],
+    sitemap: `${siteUrl()}/sitemap.xml`,
+    host: siteUrl(),
+  };
 }

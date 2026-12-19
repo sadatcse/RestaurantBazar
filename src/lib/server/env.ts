@@ -7,6 +7,9 @@ const schema = z.object({
   /** Optional single URL, e.g. mysql://user:pass@localhost:3306/dbname (URL-encode special characters in the password). Wins over DB_*. */
   DATABASE_URL: z.string().trim().optional().transform((v) => v || undefined)
     .refine((v) => !v || /^mysql:\/\//.test(v), 'must start with mysql://'),
+  APP_SECRET: z.string().min(32, 'must be at least 32 characters').optional(),
+  UPLOAD_DIR: z.string().optional(),
+  PASSWORD_PEPPER: z.string().min(32, 'must be at least 32 characters').optional(),
   DB_HOST: z.string().trim().optional().transform((v) => v || undefined),
   DB_PORT: z.coerce.number().int().positive().default(3306),
   DB_NAME: z.string().trim().optional().transform((v) => v || undefined),

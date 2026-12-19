@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#FDE3DF"/><circle cx="400" cy="430" r="300" fill="#fff" opacity=".55"/>
+  <ellipse cx="400" cy="690" rx="230" ry="26" fill="#4E1608" opacity=".12"/>
+  <path d="M230 290 L400 230 L570 290 L570 610 L400 670 L230 610 Z" fill="#E0301E"/><path d="M230 290 L400 350 L570 290 L400 230 Z" fill="#fff" opacity=".35"/><path d="M400 350 V670 L570 610 V290 Z" fill="#000" opacity=".1"/><rect x="245" y="385" width="250" height="122" rx="18" fill="#fff"/>
+  <text x="370" y="415" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="18" font-weight="700" fill="#4E1608" letter-spacing="3">RB PACK</text>
+  <text x="370" y="451" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="800" fill="#2A0B04">Disposable</text><text x="370" y="485" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="800" fill="#2A0B04">Gloves (100 pcs)</text>
+  <rect x="610" y="30" width="160" height="44" rx="22" fill="#4E1608"/><text x="690" y="60" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFC628">DEMO</text>
+</svg>

@@ -37,7 +37,7 @@ const slides = [
   },
 ];
 
-export function HeroCarousel() {
+export function HeroCarousel({ phone }: { phone: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -64,7 +64,7 @@ export function HeroCarousel() {
           <p className="mt-3 max-w-md text-sm opacity-90 sm:text-base">{s.text}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href={s.cta.href} variant={s.bg === 'bg-chili-500' ? 'light' : 'primary'} size="lg">{s.cta.label}</ButtonLink>
-            <ButtonLink href="tel:+8801700000000" variant={s.bg === 'bg-primary-500' ? 'secondary' : 'light'} size="lg">Call for bulk price</ButtonLink>
+            <ButtonLink href={`tel:${phone.replace(/[^\d+]/g, '')}`} variant={s.bg === 'bg-primary-500' ? 'secondary' : 'light'} size="lg">Call for bulk price</ButtonLink>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold opacity-90">
             {['Wholesale prices', 'Cash on delivery', 'Same / next-day delivery'].map((t) => (

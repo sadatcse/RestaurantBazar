@@ -1,8 +1,8 @@
 import { z } from 'zod';
+import { PAYMENT_METHODS } from '@/lib/settings/defaults';
 
 /** Shared by the checkout form (client) and the orders API (server). */
 export const DELIVERY_SLOTS = ['morning', 'afternoon', 'evening'] as const;
-export const PAYMENT_METHODS = ['cod', 'bkash', 'nagad'] as const;
 
 export const checkoutSchema = z.object({
   restaurantName: z.string().trim().min(2, 'Enter your restaurant name').max(160),
@@ -11,13 +11,13 @@ export const checkoutSchema = z.object({
   area: z.string().trim().min(2, 'Choose your area').max(80),
   address: z.string().trim().min(8, 'Enter the full delivery address').max(500),
   deliverySlot: z.enum(DELIVERY_SLOTS),
-  paymentMethod: z.enum(PAYMENT_METHODS),
+  paymentMethod: z.enum(PAYMENT_METHODS as [string, ...string[]]),
   note: z.string().trim().max(500).optional().default(''),
 });
 
 export const orderBodySchema = checkoutSchema.extend({
   items: z
-    .array(z.object({ sku: z.string().trim().min(1).max(40), qty: z.number().int().min(1).max(999) }))
+    .array(z.object({ sku: z.string().trim().min(1).max(40), qty: z.number().int().min(1).max(99999) }))
     .min(1, 'Your cart is empty')
     .max(100),
 });
@@ -25,6 +25,5 @@ export const orderBodySchema = checkoutSchema.extend({
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type OrderBody = z.infer<typeof orderBodySchema>;
 
-export const FREE_DELIVERY_FROM = 3000_00; // ৳3,000 in poisha
-export const DELIVERY_FEE = 80_00;
-export const deliveryFeeFor = (subtotal: number) => (subtotal >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE);
+/** Delivery fee for an area: free from the store's threshold. */
+export const deliveryFee = (subtotal: number, areaFee: number, freeFrom: number) => (freeFrom > 0 && subtotal >= freeFrom ? 0 : areaFee);

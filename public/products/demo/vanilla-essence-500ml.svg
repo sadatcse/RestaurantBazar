@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#E7F4E9"/><circle cx="400" cy="430" r="300" fill="#fff" opacity=".55"/>
+  <ellipse cx="400" cy="690" rx="230" ry="26" fill="#4E1608" opacity=".12"/>
+  <path d="M360 150 H440 V230 Q520 260 520 330 V630 Q520 660 490 660 H310 Q280 660 280 630 V330 Q280 260 360 230 Z" fill="#3FA34D"/><rect x="355" y="130" width="90" height="40" rx="8" fill="#4E1608"/><rect x="285" y="360" width="230" height="122" rx="18" fill="#fff"/>
+  <text x="400" y="390" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="18" font-weight="700" fill="#4E1608" letter-spacing="3">RB SELECT</text>
+  <text x="400" y="426" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="800" fill="#2A0B04">Vanilla Essence</text><text x="400" y="460" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="28" font-weight="800" fill="#2A0B04">500 ml</text>
+  <rect x="610" y="30" width="160" height="44" rx="22" fill="#4E1608"/><text x="690" y="60" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="20" font-weight="700" fill="#FFC628">DEMO</text>
+</svg>

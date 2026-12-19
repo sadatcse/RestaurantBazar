@@ -16,7 +16,11 @@ export function getPool(): Pool | null {
       connectionLimit: 5,
       connectTimeout: 10_000,
       charset: 'utf8mb4',
-      timezone: 'Z',
+      // Dhaka has no daylight saving: keep MySQL's NOW()/CURDATE() and JS dates on the same clock.
+      timezone: '+06:00',
+    });
+    g.__rbPool.on('connection', (conn) => {
+      conn.query("SET time_zone = '+06:00'");
     });
   }
   return g.__rbPool;

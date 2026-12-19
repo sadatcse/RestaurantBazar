@@ -7,22 +7,22 @@ import '@fontsource/poppins/800.css';
 import '@fontsource/hind-siliguri/bengali-400.css';
 import '@fontsource/hind-siliguri/bengali-600.css';
 import './globals.css';
-import { Header } from '@/components/layout/Header';
-import { Sidebar } from '@/components/layout/Sidebar';
-import { Footer } from '@/components/layout/Footer';
-import { CartDrawer } from '@/components/cart/CartDrawer';
-import { FloatingCart } from '@/components/cart/FloatingCart';
 import { themeScript } from '@/components/ui/ThemeToggle';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://restaurantbazar.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'RestaurantBazar.com — B2B Food Supply for Dhaka Restaurants', template: '%s | RestaurantBazar.com' },
-  description: 'Order sauces, cheese, oil, spices, canned food and packaging for your restaurant at wholesale prices. Fast delivery across Dhaka.',
+  title: { default: 'RestaurantBazar.com — Wholesale Food Supply for Dhaka Restaurants', template: '%s | RestaurantBazar.com' },
+  description: 'Order sauces, cheese, oil, rice, spices, frozen food and packaging for your restaurant at wholesale prices. Bulk discounts and fast delivery across Dhaka.',
+  applicationName: 'RestaurantBazar',
+  category: 'shopping',
+  formatDetection: { telephone: true },
+  alternates: { canonical: '/' },
   icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
-  openGraph: { title: 'RestaurantBazar.com', description: 'B2B Food Supply for Dhaka Restaurants', images: ['/og-image.png'], url: siteUrl, type: 'website' },
+  openGraph: { siteName: 'RestaurantBazar.com', title: 'RestaurantBazar.com', description: 'Wholesale food supply for Dhaka restaurants', images: [{ url: '/og-image.png', width: 1200, height: 630 }], url: siteUrl, type: 'website', locale: 'en_BD', alternateLocale: ['bn_BD'] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   twitter: { card: 'summary_large_image' },
 };
 
@@ -36,14 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a href="#main" className="sr-only z-50 rounded-xl bg-chili-500 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
-        <Header />
-        <div className="shell flex gap-6">
-          <Sidebar />
-          <main id="main" tabIndex={-1} className="min-w-0 flex-1 py-5 pb-24 focus:outline-none lg:pb-5">{children}</main>
-        </div>
-        <Footer />
-        <CartDrawer />
-        <FloatingCart />
+        {children}
       </body>
     </html>
   );
