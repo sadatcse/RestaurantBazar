@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 255 255 255;
+    --canvas-2: 255 250 236;
+    --surface: 255 255 255;
+    --surface-2: 248 246 242;
+    --ink: 42 11 4;
+    --body: 74 52 44;
+    --muted: 120 104 98;
+    --line: 78 22 8;
+    color-scheme: light;
+  }
+  .dark {
+    --canvas: 22 14 11;
+    --canvas-2: 30 20 16;
+    --surface: 36 25 21;
+    --surface-2: 46 33 28;
+    --ink: 255 246 236;
+    --body: 226 212 204;
+    --muted: 170 150 142;
+    --line: 255 236 220;
+    color-scheme: dark;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (min-width: 1920px) { html { font-size: 17px; } }
+  body { @apply bg-canvas text-body font-sans antialiased; }
+  h1, h2, h3, h4 { @apply text-ink; }
+  :focus-visible { @apply outline-none ring-2 ring-chili-500 ring-offset-2 ring-offset-canvas; }
+  [lang='bn'], .font-bn { font-family: 'Hind Siliguri', Poppins, sans-serif; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-2xl border border-line/10 bg-surface shadow-sm; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-chili-500; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
